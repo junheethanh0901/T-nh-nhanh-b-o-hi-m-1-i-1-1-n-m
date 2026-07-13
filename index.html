@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tính Phí Bảo Hiểm 1 Đổi 1 - 12 Tháng</title>
+    <style>
+        :root {
+            --primary-gradient: linear-gradient(135deg, #00c6ff 0%, #0072ff 100%);
+            --glass-bg: rgba(255, 255, 255, 0.15);
+            --glass-border: rgba(255, 255, 255, 0.2);
+            --text-color: #ffffff;
+            --accent-color: #00ff88;
+        }
+
+        * {
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+            background-attachment: fixed;
+            color: var(--text-color);
+        }
+
+        .container {
+            width: 100%;
+            max-width: 600px;
+            padding: 20px;
+        }
+
+        .glass-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            padding: 40px;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            font-size: 1.5rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin: 10px 0;
+            line-height: 1.4;
+        }
+
+        .icon-box {
+            font-size: 3rem;
+            margin-bottom: 10px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: #e0e0e0;
+        }
+
+        select, input {
+            width: 100%;
+            padding: 15px;
+            border-radius: 12px;
+            border: 1px solid var(--glass-border);
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            font-size: 1rem;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        select option {
+            background: #203a43;
+            color: white;
+        }
+
+        input:focus, select:focus {
+            background: rgba(255, 255, 255, 0.2);
+            border-color: #00c6ff;
+            box-shadow: 0 0 10px rgba(0, 198, 255, 0.3);
+        }
+
+        .btn-calc {
+            width: 100%;
+            padding: 16px;
+            border: none;
+            border-radius: 12px;
+            background: var(--primary-gradient);
+            color: white;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+            margin-top: 10px;
+            box-shadow: 0 4px 15px rgba(0, 114, 255, 0.4);
+        }
+
+        .btn-calc:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 114, 255, 0.6);
+        }
+
+        .btn-calc:active {
+            transform: translateY(0);
+        }
+
+        .result-container {
+            display: none;
+            margin-top: 30px;
+            padding: 20px;
+            border-radius: 16px;
+            background: rgba(0, 255, 136, 0.1);
+            border: 1px solid var(--accent-color);
+            animation: slideIn 0.5s ease-out;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; scale: 0.9; }
+            to { opacity: 1; scale: 1; }
+        }
+
+        .result-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            padding-bottom: 5px;
+        }
+
+        .result-item:last-child {
+            border-bottom: none;
+            margin-top: 15px;
+        }
+
+        .result-label { color: #ccc; font-size: 0.9rem; }
+        .result-value { font-weight: 600; text-align: right; }
+        .fee-total { font-size: 1.4rem; color: var(--accent-color); }
+
+        .action-btns {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .btn-secondary {
+            padding: 12px;
+            border-radius: 10px;
+            border: 1px solid var(--glass-border);
+            background: rgba(255,255,255,0.1);
+            color: white;
+            cursor: pointer;
+            transition: 0.3s;
+            font-size: 0.9rem;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255,255,255,0.2);
+        }
+
+        .notes {
+            margin-top: 30px;
+            font-size: 0.8rem;
+            color: #b0bec5;
+            line-height: 1.6;
+            background: rgba(0,0,0,0.2);
+            padding: 15px;
+            border-radius: 12px;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 0.8rem;
+            opacity: 0.7;
+        }
+
+        /* Responsive */
+        @media (max-width: 480px) {
+            .glass-card { padding: 25px; }
+            .header h1 { font-size: 1.2rem; }
+            .fee-total { font-size: 1.2rem; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="glass-card">
+        <div class="header">
+            <div class="icon-box">🧮</div>
+            <h1>TÍNH PHÍ BẢO HIỂM<br>1 ĐỔI 1 - 12 THÁNG</h1>
+        </div>
+
+        <div class="form-group">
+            <label for="category">Ngành hàng sản phẩm</label>
+            <select id="category">
+                <option value="cat1">Điện thoại</option>
+                <option value="cat2">Laptop / Tablet</option>
+                <option value="cat3">Tủ lạnh / Máy lạnh / Máy giặt / Máy sấy / Rửa chén...</option>
+                <option value="cat4">Máy lọc nước / Gia dụng / Điện tử (không Tivi)</option>
+                <option value="cat5">Điện tử (Tivi)</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="price">Giá trị sản phẩm (VNĐ)</label>
+            <input type="text" id="price" placeholder="Ví dụ: 15.000.000" inputmode="numeric">
+        </div>
+
+        <button class="btn-calc" onclick="calculate()">TÍNH PHÍ BẢO HIỂM</button>
+
+        <div id="result" class="result-container">
+            <div class="result-item">
+                <span class="result-label">Ngành hàng:</span>
+                <span id="res-cat" class="result-value">-</span>
+            </div>
+            <div class="result-item">
+                <span class="result-label">Giá sản phẩm:</span>
+                <span id="res-price" class="result-value">-</span>
+            </div>
+            <div class="result-item">
+                <span class="result-label">Tỷ lệ bảo hiểm:</span>
+                <span id="res-rate" class="result-value">-</span>
+            </div>
+            <div id="min-fee-row" class="result-item">
+                <span class="result-label">Phí tối thiểu áp dụng:</span>
+                <span id="res-min" class="result-value">-</span>
+            </div>
+            <div class="result-item">
+                <span class="result-label" style="color: var(--accent-color);">PHÍ BẢO HIỂM PHẢI THU:</span>
+                <span id="res-total" class="result-value fee-total">-</span>
+            </div>
+
+            <div class="action-btns">
+                <button class="btn-secondary" onclick="copyResult()">📋 Copy kết quả</button>
+                <button class="btn-secondary" onclick="resetForm()">🔄 Tính lại</button>
+            </div>
+        </div>
+
+        <div class="notes">
+            <strong>Lưu ý:</strong><br>
+            • Nhóm Điện thoại / Laptop / Tablet: Phí tối thiểu 200.000đ.<br>
+            • Nhóm Máy lọc nước / Gia dụng / Điện tử (không Tivi): Phí tối thiểu 100.000đ.<br>
+            • Nhóm Tủ lạnh... và Tivi: Không áp dụng phí tối thiểu.<br>
+            • Tất cả các mức phí đã bao gồm thuế GTGT.
+        </div>
+    </div>
+
+    <div class="footer">
+        Design by 189547 - Huỳnh Nhật Thanh
+    </div>
+</div>
+
+<script>
+    const priceInput = document.getElementById('price');
+    
+    // Tự động định dạng tiền khi nhập
+    priceInput.addEventListener('input', function(e) {
+        let value = this.value.replace(/\D/g, '');
+        if (value !== "") {
+            this.value = Number(value).toLocaleString('vi-VN');
+        }
+    });
+
+    function calculate() {
+        const category = document.getElementById('category').value;
+        const rawPrice = priceInput.value.replace(/\./g, '');
+        const price = parseFloat(rawPrice);
+
+        if (isNaN(price) || price <= 0) {
+            alert('Vui lòng nhập giá sản phẩm hợp lệ');
+            return;
+        }
+
+        let rate = 0;
+        let minFee = 0;
+        let catName = "";
+
+        switch (category) {
+            case 'cat1':
+                catName = "Điện thoại";
+                rate = 0.0462;
+                minFee = 200000;
+                break;
+            case 'cat2':
+                catName = "Laptop / Tablet";
+                rate = 0.0462;
+                minFee = 200000;
+                break;
+            case 'cat3':
+                catName = "Điện lạnh / Gia dụng lớn";
+                rate = 0.06;
+                minFee = 0;
+                break;
+            case 'cat4':
+                catName = "Máy lọc nước / Gia dụng nhỏ";
+                rate = 0.06;
+                minFee = 100000;
+                break;
+            case 'cat5':
+                catName = "Điện tử (Tivi)";
+                rate = 0.07;
+                minFee = 0;
+                break;
+        }
+
+        let calculatedFee = price * rate;
+        let finalFee = Math.max(calculatedFee, minFee);
+
+        // Hiển thị kết quả
+        document.getElementById('res-cat').innerText = catName;
+        document.getElementById('res-price').innerText = price.toLocaleString('vi-VN') + " đ";
+        document.getElementById('res-rate').innerText = (rate * 100).toFixed(2) + "%";
+        
+        const minFeeRow = document.getElementById('min-fee-row');
+        if (minFee > 0) {
+            minFeeRow.style.display = 'flex';
+            document.getElementById('res-min').innerText = minFee.toLocaleString('vi-VN') + " đ";
+        } else {
+            minFeeRow.style.display = 'none';
+        }
+
+        document.getElementById('res-total').innerText = Math.round(finalFee).toLocaleString('vi-VN') + " đ";
+        
+        document.getElementById('result').style.display = 'block';
+        window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+    }
+
+    function resetForm() {
+        priceInput.value = "";
+        document.getElementById('result').style.display = 'none';
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function copyResult() {
+        const cat = document.getElementById('res-cat').innerText;
+        const price = document.getElementById('res-price').innerText;
+        const fee = document.getElementById('res-total').innerText;
+        
+        const text = `BẢO HIỂM 1 ĐỔI 1 (12 THÁNG)\nNgành hàng: ${cat}\nGiá sản phẩm: ${price}\nPhí bảo hiểm: ${fee}`;
+        
+        navigator.clipboard.writeText(text).then(() => {
+            alert('Đã copy kết quả!');
+        });
+    }
+</script>
+
+</body>
+</html>
